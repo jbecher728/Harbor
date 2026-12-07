@@ -32,10 +32,15 @@
   .choice span{display:block;color:var(--muted);font-size:.88rem}
   .choice.soon{opacity:.65;cursor:default}
   .pill{margin-left:auto;flex:none;font-size:.7rem;font-weight:700;color:var(--muted);background:var(--line);padding:3px 9px;border-radius:999px}
-  .about{color:#dfe7ef;font-size:.92rem;margin-top:8px}
-  .about h2{color:#f4efe4;font-size:1.05rem;margin:18px 0 6px}
-  .about ul{margin:0;padding-left:1.2em}
-  .about li{margin:4px 0}
+  .note{background:#1b3048;border:1px solid #2c4763;border-radius:16px;color:#e6eef6;font-size:.92rem}
+  .note summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;font-weight:600;min-height:48px}
+  .note summary::-webkit-details-marker{display:none}
+  .note summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--sky);border-bottom:2px solid var(--sky);transform:rotate(45deg);transition:transform .15s ease}
+  .note[open] summary::after{transform:rotate(225deg)}
+  .note summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:16px}
+  .note .body{padding:0 16px 14px}
+  .note h3{margin:12px 0 4px;font-size:.95rem;color:#f4efe4}
+  .note p{margin:4px 0}
   footer{text-align:center;color:var(--sky);font-size:.8rem;padding:0 16px 32px;opacity:.85}
 </style>
 </head>
@@ -48,6 +53,21 @@
 </header>
 
 <main>
+  <details class="note">
+    <summary>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9cc9e8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      Which version should I use?
+    </summary>
+    <div class="body">
+      <h3>Android app: does the most</h3>
+      <p>Sends the letters from your own email, reads brokers' replies, saves any copies of your data they send back, and chases late brokers by itself every week. You only step in for the few brokers that insist on their own web form.</p>
+      <h3>Web app: works anywhere, done by hand</h3>
+      <p>Writes exactly the same letters, but a browser can't reach your mailbox. So each letter opens ready to send in Gmail or your mail app and you tap Send, and when a broker replies you paste it in and Vanish tells you what it means. Your progress stays in that browser: download a backup from Settings now and then.</p>
+      <h3>iPhone: coming in the future</h3>
+      <p>An App Store version is planned. Until it arrives, iPhone users can use the web app in Safari with these manual steps; it does everything except send and read mail on its own.</p>
+    </div>
+  </details>
+
   <a class="choice" href="app/">
     <svg viewBox="0 0 24 24" fill="none" stroke="#1b1a17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
     <div><b>Use it in your browser</b><span>Works on any phone or computer. You tap Send on each letter.</span></div>
@@ -58,17 +78,10 @@
   </a>
   <div class="choice soon" aria-disabled="true">
     <svg viewBox="0 0 24 24" fill="#1b1a17" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.9zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.6-1.3z"/></svg>
-    <div><b>iPhone</b><span>An App Store version is on the way.</span></div>
+    <div><b>iPhone</b><span>On the way. Until then, use the web app in Safari.</span></div>
     <span class="pill">Coming soon</span>
   </div>
 
-  <section class="about">
-    <h2>Browser or Android?</h2>
-    <ul>
-      <li><b>Android</b> does it all by itself: it sends letters from your email, reads brokers' replies, saves any copies of your data they send, and chases late ones every week.</li>
-      <li><b>The browser version</b> writes the same letters, then opens each one ready to send in Gmail or your mail app. You paste brokers' replies in and it tells you what they mean. Your progress is kept in that browser; back it up from Settings.</li>
-    </ul>
-  </section>
 </main>
 
 <footer>Made by Jay · No accounts, no servers, no tracking.</footer>
