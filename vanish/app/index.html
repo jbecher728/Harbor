@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vanish</title>
+<meta name="description" content="Vanish in your browser: deletion and copy-of-my-data letters to data brokers, written for you, kept on your device.">
+<meta name="theme-color" content="#0E1116">
+<link rel="icon" href="../../icons/vanish.svg" type="image/svg+xml">
+<style>
+  :root{--bg:#0E1116;--card:#181C23;--ink:#E6EDF3;--dim:#9AA4B2;--mint:#7CF2B0;--amber:#FFC857;--coral:#FF6B6B;--sky:#8AB4F8;--line:#262C36}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  a{color:var(--mint)}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+  header img{width:30px;height:30px;border-radius:8px}
+  header h1{margin:0;font-size:1.3rem;flex:1}
+  header a{font-size:.85rem;color:var(--dim);text-decoration:none}
+  main{max-width:720px;margin:0 auto;padding:8px 12px}
+  .card{background:var(--card);border-radius:16px;padding:16px;margin:10px 0}
+  .label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+  h2{font-size:1.15rem;margin:0 0 6px}
+  p{margin:6px 0}
+  .muted{color:var(--dim);font-size:.9rem}
+  .small{font-size:.8rem}
+  button,.btn{font:inherit;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--mint);color:#0E1116;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  button.ghost,.btn.ghost{background:transparent;color:var(--mint);border:1px solid #2f3a46}
+  button.text{background:transparent;color:var(--mint);padding:8px 6px;min-height:40px}
+  button.danger{background:transparent;color:var(--coral);border:1px solid #4a2a2e}
+  button:disabled{opacity:.45;cursor:default}
+  button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+  .stat b{display:block;font-size:1.4rem}
+  .stat span{font-size:.72rem;color:var(--dim)}
+  .bar{height:5px;border-radius:3px;background:#222831;margin:3px 0 8px;overflow:hidden}
+  .bar i{display:block;height:100%}
+  label{display:block;font-size:.85rem;color:var(--dim);margin:10px 0 4px}
+  input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#10141a;border:1px solid #2f3a46;border-radius:10px;padding:11px 12px;min-height:44px}
+  textarea{min-height:140px;resize:vertical}
+  .item{border-top:1px solid var(--line);padding:12px 0}
+  .item:first-of-type{border-top:0}
+  .item h3{margin:0;font-size:1rem}
+  .chip{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:#222a33;color:var(--dim);margin-left:6px;vertical-align:middle}
+  .tick{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+  .tick input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--mint)}
+  .banner{border-radius:12px;padding:12px;margin:10px 0;font-size:.92rem}
+  .banner.bad{background:rgba(255,107,107,.12);color:#ffd2d2}
+  .banner.ok{background:rgba(124,242,176,.12)}
+  .banner.warn{background:rgba(255,200,87,.12)}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  nav button{background:transparent;color:var(--dim);border-radius:0;flex-direction:column;gap:2px;font-size:.72rem;font-weight:500;min-height:60px;padding:6px 2px}
+  nav button svg{width:22px;height:22px}
+  nav button[aria-current="page"]{color:var(--ink)}
+  nav button[aria-current="page"] svg{color:var(--mint)}
+  .badge{background:var(--coral);color:#fff;border-radius:999px;font-size:.65rem;padding:0 6px;margin-left:2px}
+  #loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg);z-index:20;text-align:center;padding:24px}
+  #loading img{width:84px;height:84px;border-radius:20px}
+  .spin{width:28px;height:28px;border:3px solid #2f3a46;border-top-color:var(--mint);border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  details{border-top:1px solid var(--line);padding:10px 0}
+  summary{cursor:pointer;font-weight:600}
+  pre{white-space:pre-wrap;font:inherit;font-size:.88rem;color:#cfd7e0;margin:8px 0 0}
+  .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2a323c;color:var(--ink);padding:10px 16px;border-radius:12px;z-index:30;max-width:90vw;font-size:.9rem}
+</style>
+</head>
+<body>
+<div id="loading" role="status" aria-live="polite">
+  <img src="../../icons/vanish.svg" alt="">
+  <div class="spin" aria-hidden="true"></div>
+  <div id="loadmsg">Starting Vanish…</div>
+  <div class="muted small">The first start downloads the engine (about 10 MB). After that it's quick.</div>
+</div>
+
+<header>
+  <img src="../../icons/vanish.svg" alt="">
+  <h1>Vanish</h1>
+  <a href="../">About Vanish</a>
+</header>
+<main id="view" aria-live="polite"></main>
+<nav id="nav" aria-label="Sections"></nav>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+<script>
+"use strict";
+/* Vanish in the browser. The engine is the same Python the Android app runs (fuck_data_brokers and the app's bridge),
+   loaded from the Vanish-Data repo and run with Pyodide. Your data lives in this browser (IndexedDB) and goes nowhere
+   except the letters you choose to send and the breach checks you ask for. */
+const RAW = "https://raw.githubusercontent.com/jbecher728/Vanish-Data/main/";
+const ENGINE = [
+  ["tool/fuck_data_brokers.py", "/lib/fdbtool/fuck_data_brokers.py"],
+  ["tool/brokers.json", "/lib/fdbtool/brokers.json"],
+  ["tool/more_brokers.json", "/lib/fdbtool/more_brokers.json"],
+  ["tool/platforms.json", "/lib/fdbtool/platforms.json"],
+  ["tool/learned.json", "/lib/fdbtool/learned.json"],
+  ["android/app/src/main/python/bridge.py", "/lib/bridge.py"],
+];
+const STATE_WORDS = {done:"they say deleted",no_record:"they hold nothing",acknowledged:'they said "received"',answered:"you answered their excuse",sent:"sent, waiting",draft:"letter written, not sent",form:"they want their form filled in",id_wall:"their only form demands ID",refused:"refused twice",bounced:"their address is dead"};
+const STATE_COLOR = {done:"var(--mint)",no_record:"var(--mint)",refused:"var(--coral)",bounced:"var(--coral)",id_wall:"var(--coral)",form:"var(--amber)",draft:"var(--amber)"};
+const LABEL_WORDS = {"request":"First letter","copy-request":"Copy request","reminder":"Reminder","final-notice":"Final notice"};
+
+let py, W, S = null, tab = "home";
+const $ = (id) => document.getElementById(id);
+
+/* ---------- tiny DOM helper: text always goes in as text, never as HTML ---------- */
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "href") e.setAttribute("href", safeUrl(v));
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return e;
+}
+function safeUrl(u) { u = String(u || ""); return /^(https?:|mailto:|\.\.?\/|#)/i.test(u) ? u : "#"; }
+function toast(msg) { const t = el("div", {class: "toast", role: "status"}, msg); document.body.append(t); setTimeout(() => t.remove(), 3200); }
+function card(label, ...kids) { return el("section", {class: "card"}, label ? el("p", {class: "label"}, label) : null, ...kids); }
+async function copy(text, what) { try { await navigator.clipboard.writeText(text); toast(what + " copied"); } catch { toast("Couldn't copy. Select the text by hand."); } }
+function download(name, text) { const a = el("a", {href: "#", download: name}); a.href = URL.createObjectURL(new Blob([text], {type: "application/json"})); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+
+/* ---------- engine ---------- */
+function call(fn, ...args) {
+  const out = JSON.parse(W[fn](...args));
+  if (out.error) throw new Error(out.error);
+  return out.ok;
+}
+function save() { return new Promise((ok) => py.FS.syncfs(false, () => ok())); }
+async function act(fn, ...args) { const r = call(fn, ...args); await save(); refresh(); return r; }
+function refresh() { try { S = call("state"); } catch { S = null; } render(); }
+
+async function boot() {
+  try {
+    $("loadmsg").textContent = "Loading the engine…";
+    py = await loadPyodide();
+    $("loadmsg").textContent = "Loading the broker lists…";
+    py.FS.mkdirTree("/lib/fdbtool");
+    py.FS.writeFile("/lib/fdbtool/__init__.py", "");
+    const local = await fetch("web_bridge.py", {cache: "no-cache"});
+    py.FS.writeFile("/lib/web_bridge.py", await local.text());
+    await Promise.all(ENGINE.map(async ([src, dst]) => {
+      const r = await fetch(RAW + src, {cache: "no-cache"});
+      if (!r.ok) throw new Error("Couldn't download " + src + " (" + r.status + ")");
+      py.FS.writeFile(dst, await r.text());
+    }));
+    py.FS.mkdirTree("/vanish");
+    py.FS.mount(py.FS.filesystems.IDBFS, {}, "/vanish");
+    await new Promise((ok) => py.FS.syncfs(true, () => ok()));
+    py.FS.mkdirTree("/vanish/data");
+    py.runPython("import sys; sys.path.insert(0, '/lib')");
+    W = py.pyimport("web_bridge");
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    $("loading").remove();
+    refresh();
+  } catch (e) {
+    $("loadmsg").textContent = "Vanish couldn't start: " + e.message + ". Check your connection and reload.";
+    document.querySelector("#loading .spin")?.remove();
+  }
+}
+
+/* ---------- derived numbers ---------- */
+const reqs = () => Object.values((S && S.requests) || {});
+const isForm = (r) => r.state === "form" || (r.state === "draft" && r.via === "form");
+function outbox() { try { return call("outbox"); } catch { return []; } }
+
+/* ---------- navigation ---------- */
+const ICONS = {
+  home: "M3 11 12 4l9 7v9h-6v-6H9v6H3z",
+  send: "M3 11 21 3l-8 18-2-8z",
+  letters: "M4 5h16v14H4z M4 6l8 7 8-7",
+  companies: "M4 21V5l8-2v18 M12 21V9l8 2v10 M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2",
+  more: "M5 12h.01M12 12h.01M19 12h.01",
+};
+function renderNav(sendCount) {
+  const tabs = [["home","Home"],["send","Send"],["letters","Letters"],["companies","Companies"],["more","More"]];
+  $("nav").replaceChildren(...tabs.map(([key, label]) => el("button", {
+      "aria-current": tab === key ? "page" : null, onclick: () => { tab = key; render(); scrollTo(0, 0); }},
+    svg(ICONS[key]), el("span", {}, label, key === "send" && sendCount ? el("span", {class: "badge"}, sendCount) : null))));
+}
+function svg(d) {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor");
+  s.setAttribute("stroke-width", "1.8"); s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round"); s.setAttribute("aria-hidden", "true");
+  for (const part of d.split(" M")) { const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", (part.startsWith("M") ? "" : "M") + part); s.append(p); }
+  return s;
+}
+
+function render() {
+  const box = outbox();
+  renderNav(box.length);
+  const v = $("view");
+  if (!S || !S.profile) { v.replaceChildren(...setupView(true)); return; }
+  const views = {home: homeView, send: () => sendView(box), letters: lettersView, companies: companiesView, more: moreView};
+  v.replaceChildren(...views[tab]());
+}
+
+/* ---------- Home ---------- */
+function homeView() {
+  const rs = reqs(), counts = {};
+  rs.forEach((r) => counts[r.state] = (counts[r.state] || 0) + 1);
+  const now = Date.now() / 1000;
+  const overdue = rs.filter((r) => ["sent","acknowledged","answered"].includes(r.state) && r.due_at && r.due_at < now).length;
+  const finished = (counts.done || 0) + (counts.no_record || 0);
+  const box = outbox(), forms = rs.filter(isForm).length;
+  let limit = 10;
+  const out = [];
+  if (box.length) out.push(el("div", {class: "banner warn"}, `${box.length} letter(s) ready to send. `, el("button", {class: "text", onclick: () => { tab = "send"; render(); }}, "Send them")));
+  out.push(card("Progress",
+    el("div", {class: "stat"},
+      el("div", {}, el("b", {}, Object.keys(S.brokers || {}).length), el("span", {}, "brokers known")),
+      el("div", {}, el("b", {}, rs.length), el("span", {}, "requests")),
+      el("div", {}, el("b", {style: "color:var(--mint)"}, finished), el("span", {}, "finished")),
+      el("div", {}, el("b", {style: overdue ? "color:var(--amber)" : ""}, overdue), el("span", {}, "overdue"))),
+    el("div", {style: "margin-top:12px"}, Object.keys(STATE_WORDS).filter((k) => counts[k]).map((k) => [
+      el("div", {class: "row", style: "justify-content:space-between"}, el("span", {}, STATE_WORDS[k]), el("b", {}, counts[k])),
+      el("div", {class: "bar"}, el("i", {style: `width:${100 * counts[k] / Math.max(rs.length, 1)}%;background:${STATE_COLOR[k] || "var(--sky)"}`}))])),
+    el("p", {class: "muted small"}, 'A sent letter is not a deletion. "Deleted" means the company said so.')));
+  const input = el("input", {type: "number", min: "1", max: "100", value: String(limit), "aria-label": "How many new letters", style: "width:90px", oninput: (e) => limit = +e.target.value || 10});
+  out.push(card("Write letters",
+    el("p", {}, "Finds brokers you haven't written to, writes deletion letters (asking for a copy of your data first), and writes reminders for late ones. Nothing is sent until you send it."),
+    el("div", {class: "row", style: "margin-top:8px"}, input, el("button", {onclick: async (e) => {
+      e.target.disabled = true;
+      try { const r = await act("write_letters", limit); toast(`${r.letters_written} letter(s), ${r.reminders_written} reminder(s), ${r.copy_requests_written || 0} copy request(s) written`); if (r.letters_written || r.reminders_written || r.copy_requests_written) { tab = "send"; render(); } }
+      catch (err) { toast(err.message); } finally { e.target.disabled = false; } }}, "Write letters"))));
+  if (forms) out.push(card("Waiting for you", el("p", {}, `${forms} broker(s) only take their own web form.`), el("button", {class: "text", onclick: () => { tab = "letters"; lettersFilter = "forms"; render(); }}, "Fill in forms")));
+  out.push(card(null, el("p", {class: "muted small"}, "Your progress is saved in this browser only. Back it up now and then from More › Settings, and keep using the same browser.")));
+  return out;
+}
+
+/* ---------- Send ---------- */
+function sendView(box) {
+  if (!box.length) return [card("Send", el("p", {}, "Nothing waiting. Write letters from Home; reminders appear here by themselves when a broker is late."))];
+  return [
+    el("p", {class: "muted", style: "margin:12px 4px"}, "Open each letter in your mail app, check it and tap Send there, then come back and tap \"I sent it\". Send from the email you entered in Settings, so replies come back to you."),
+    ...box.map((m) => card(null,
+      el("h2", {}, m.broker, el("span", {class: "chip"}, LABEL_WORDS[m.label] || m.label.replace(/[-_]/g, " "))),
+      el("p", {class: "muted small"}, "To " + m.to),
+      el("details", {}, el("summary", {}, m.subject), el("pre", {}, m.body)),
+      el("div", {class: "row", style: "margin-top:8px"},
+        el("a", {class: "btn", href: m.mailto}, "Open in mail app"),
+        el("a", {class: "btn ghost", href: m.gmail, target: "_blank", rel: "noopener"}, "Gmail on the web"),
+        el("button", {class: "text", onclick: () => copy(m.subject + "\n\n" + m.body, "Letter")}, "Copy")),
+      el("div", {class: "row", style: "margin-top:4px"},
+        el("button", {class: "ghost", onclick: async () => { try { await act("mark_sent", m.ref, m.label); toast("Marked sent"); } catch (e) { toast(e.message); } }}, "I sent it")))),
+  ];
+}
+
+/* ---------- Letters (and forms, and pasted replies) ---------- */
+let lettersFilter = "all", lettersQuery = "";
+function lettersView() {
+  const rs = reqs();
+  const name = (r) => (S.brokers[r.broker] || {}).name || r.broker;
+  const forms = rs.filter(isForm);
+  const chips = el("div", {class: "row", style: "margin:10px 0"},
+    ...[["all", `All ${rs.length}`], ["forms", `Forms ${forms.length}`], ["waiting", "Waiting"], ["finished", "Finished"]].map(([k, l]) =>
+      el("button", {class: lettersFilter === k ? "" : "ghost", onclick: () => { lettersFilter = k; render(); }}, l)));
+  const search = el("input", {type: "search", placeholder: "Search brokers", value: lettersQuery, "aria-label": "Search brokers",
+    oninput: (e) => { lettersQuery = e.target.value; const p = e.target.selectionStart; render(); const s = document.querySelector('input[type="search"]'); if (s) { s.focus(); s.setSelectionRange(p, p); } }});
+  if (lettersFilter === "forms") return [search, chips, ...formsView(forms, name)];
+  const shown = rs.filter((r) => (lettersFilter === "all" || (lettersFilter === "waiting" ? ["sent","acknowledged","answered"].includes(r.state) : ["done","no_record"].includes(r.state)))
+    && (!lettersQuery || name(r).toLowerCase().includes(lettersQuery.toLowerCase())))
+    .sort((a, b) => name(a).localeCompare(name(b)));
+  return [search, chips, card(null, shown.length ? shown.slice(0, 200).map((r) => letterItem(r, name(r))) : el("p", {class: "muted"}, "Nothing here yet."))];
+}
+/* Same rule as web_address() in the Python tool: a usable web address, or "". */
+function webAddress(v) {
+  let u = String(v || "").trim().replace(/[;,.]+$/, "");
+  if (u && !/^https?:\/\//i.test(u) && /^[A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]{2,}(?:[\/?#][^\s"<>]*)?$/.test(u)) u = "https://" + u;
+  return /^https?:\/\/[^\s"<>]+$/i.test(u) ? u : "";
+}
+let openRef = null, replyResult = {};
+function letterItem(r, name) {
+  const day = (t) => t ? new Date(t * 1000).toLocaleDateString() : "";
+  const reply = el("textarea", {placeholder: "Paste their reply here, with its subject line", "aria-label": "Their reply"});
+  const result = el("div", {}, replyResult[r.ref] ? el("div", {class: replyResult[r.ref].bad ? "banner bad" : "banner ok"}, replyResult[r.ref].text) : null);
+  return el("details", {open: openRef === r.ref, ontoggle: (e) => { if (e.target.open) openRef = r.ref; }},
+    el("summary", {}, name, el("span", {class: "chip", style: `color:${STATE_COLOR[r.state] || "var(--sky)"}`}, STATE_WORDS[r.state] || r.state)),
+    el("p", {class: "muted small"}, r.ref, r.sent_at ? ` · sent ${day(r.sent_at)}` : "", r.due_at ? ` · answer due ${day(r.due_at)}` : "", r.copy ? ` · copy ${r.copy}` : ""),
+    (r.log || []).length ? el("pre", {}, r.log.join("\n")) : null,
+    r.sent_at ? el("div", {style: "margin-top:8px"}, reply,
+      el("div", {class: "row", style: "margin-top:6px"}, el("button", {onclick: async () => {
+        if (!reply.value.trim()) return;
+        openRef = r.ref;
+        try { const out = call("tool", "fdb_read_reply", JSON.stringify({ref: r.ref, text: reply.value})); await save();
+          replyResult[r.ref] = {text: out.meaning + (out.answer ? " The answer is written: it's under Send." : "")}; }
+        catch (e) { replyResult[r.ref] = {text: e.message, bad: true}; }
+        refresh(); }}, "Read their reply")), result) : null,
+    el("details", {}, el("summary", {class: "small"}, "The letter"), el("pre", {}, r.subject + "\n\n" + r.body)),
+    r.state === "draft" && !isForm(r) ? el("button", {class: "text", onclick: async () => { try { await act("tool", "fdb_skip_brokers", JSON.stringify({text: name})); toast("They won't be written to"); } catch (e) { toast(e.message); } }}, "Never write to them") : null);
+}
+function formsView(forms, name) {
+  if (!forms.length) return [card(null, el("p", {}, "No forms waiting. Some brokers ignore email and only take their own web form; they show up here."))];
+  const pr = S.profile;
+  const enter = (r) => Object.fromEntries([["name", pr.name], ["email", pr.email], ["other email", pr.email2], ["city", pr.city], ["state", pr.region], ["country", pr.country], ["request text", r.body]].filter(([, v]) => v));
+  return [el("p", {class: "muted", style: "margin:6px 4px"}, "Open each form, choose delete and do-not-sell, copy your details in, do the CAPTCHA and submit. Never upload a photo ID: tap \"Wants ID\" instead."),
+    ...forms.map((r) => { const b = S.brokers[r.broker] || {}; const page = webAddress(b.rights_url) || webAddress(b.website);
+      return card(null, el("h2", {}, name(r)),
+        page ? el("a", {class: "btn", href: page, target: "_blank", rel: "noopener"}, "Open their form") : el("p", {class: "muted"}, "No web address on file."),
+        el("div", {class: "row", style: "margin-top:8px"}, ...Object.entries(enter(r)).map(([k, v]) => el("button", {class: "ghost", onclick: () => copy(v, k)}, k))),
+        el("div", {class: "row", style: "margin-top:8px"},
+          el("button", {onclick: async () => { try { await act("tool", "fdb_mark_sent", JSON.stringify({refs: r.ref})); toast("Marked submitted"); } catch (e) { toast(e.message); } }}, "I submitted it"),
+          el("button", {class: "ghost", onclick: async () => { try { const o = await act("tool", "fdb_form_demands_id", JSON.stringify({ref: r.ref})); toast(o.meaning || "Switched to email"); } catch (e) { toast(e.message); } }}, "Wants ID"))); })];
+}
+
+/* ---------- Companies ---------- */
+let companyQuery = "";
+function companiesView() {
+  let list = [];
+  try { list = call("companies"); } catch (e) { return [card(null, el("p", {}, e.message))]; }
+  const q = companyQuery.toLowerCase();
+  const shown = list.filter((c) => !q || c.name.toLowerCase().includes(q));
+  const search = el("input", {type: "search", placeholder: "Search companies", value: companyQuery, "aria-label": "Search companies",
+    oninput: (e) => { companyQuery = e.target.value; const p = e.target.selectionStart; render(); const s = document.querySelector('input[type="search"]'); if (s) { s.focus(); s.setSelectionRange(p, p); } }});
+  return [el("p", {class: "muted", style: "margin:12px 4px"}, "Big companies are never written to unless you choose. Download your data first if you want it, then ask them to delete or close the account."),
+    search, card(null, shown.map((c) => el("div", {class: "item"},
+      el("h3", {}, c.name, c.state ? el("span", {class: "chip"}, STATE_WORDS[c.state] || c.state) : null),
+      el("div", {class: "row", style: "margin-top:6px"},
+        c.export_url ? el("a", {class: "btn ghost", href: c.export_url, target: "_blank", rel: "noopener"}, "Download your data") : null,
+        c.delete_url ? el("a", {class: "btn ghost", href: c.delete_url, target: "_blank", rel: "noopener"}, "Delete account") : null,
+        c.privacy_page ? el("a", {class: "btn ghost", href: c.privacy_page, target: "_blank", rel: "noopener"}, "Privacy page") : null,
+        c.email && !c.ref ? el("button", {class: "text", onclick: async () => { if (!confirm("Write a deletion letter to " + c.name + "? It leaves your account alone. You'll send it from the Send tab.")) return;
+          try { await act("company_letter", c.key, false); toast("Letter written: it's under Send"); } catch (e) { toast(e.message); } }}, "Write a deletion letter") : null))))];
+}
+
+/* ---------- More: checklist, breaches, settings, about ---------- */
+let moreView_ = "checklist";
+function moreView() {
+  const chips = el("div", {class: "row", style: "margin:10px 0"},
+    ...[["checklist", "Checklist"], ["breaches", "Breaches"], ["settings", "Settings"], ["help", "Help"]].map(([k, l]) =>
+      el("button", {class: moreView_ === k ? "" : "ghost", onclick: () => { moreView_ = k; render(); }}, l)));
+  const body = {checklist: checklistView, breaches: breachesView, settings: () => setupView(false), help: helpView}[moreView_]();
+  return [chips, ...body];
+}
+function ticked() { try { return new Set(JSON.parse(localStorage.getItem("vanish_ticked") || "[]")); } catch { return new Set(); } }
+function setTicked(s) { try { localStorage.setItem("vanish_ticked", JSON.stringify([...s])); } catch {} }
+function checklistView() {
+  let steps = [];
+  try { steps = call("tool", "fdb_more").steps; } catch {}
+  const done = ticked();
+  const linkify = (text) => { const parts = String(text).split(/(https?:\/\/[^\s)]+)/g); return parts.map((p) => /^https?:\/\//.test(p) ? el("a", {href: p.replace(/[.,]$/, ""), target: "_blank", rel: "noopener"}, "open") : p); };
+  return [card("Free official steps where you live", el("p", {class: "muted small"}, "Each was read on the official page it links to. Tick them off as you go."),
+    steps.length ? steps.map((s, i) => el("label", {class: "tick"}, el("input", {type: "checkbox", checked: done.has("o" + i), onchange: (e) => { const t = ticked(); e.target.checked ? t.add("o" + i) : t.delete("o" + i); setTicked(t); }}), el("span", {}, ...linkify(s))))
+      : el("p", {class: "muted"}, "Nothing extra listed for where you live."))];
+}
+function breachesView() {
+  const out = el("div");
+  const pw = el("input", {type: "password", autocomplete: "off", placeholder: "A password to check", "aria-label": "Password to check"});
+  const pwOut = el("div");
+  const emails = [S.profile.email, S.profile.email2].filter(Boolean);
+  return [card("Your emails in data breaches",
+    el("p", {class: "muted small"}, "Checks " + emails.join(" and ") + " with XposedOrNot, a free breach-search service."),
+    el("button", {onclick: async (e) => {
+      e.target.disabled = true; out.replaceChildren(el("p", {class: "muted"}, "Checking…"));
+      const rows = [];
+      for (const address of emails) {
+        try {
+          const r = await fetch("https://api.xposedornot.com/v1/check-email/" + encodeURIComponent(address.replace(/\+[^@]*@/, "@")));
+          const j = await r.json();
+          const names = (j.breaches || []).flat();
+          rows.push(el("div", {class: names.length ? "banner bad" : "banner ok"}, names.length ? `${address}: found in ${names.length} breach(es): ${names.join(", ")}. Change the password wherever you reused it.` : `${address}: not found in any known breach.`));
+        } catch { rows.push(el("div", {class: "banner warn"}, address + ": couldn't check right now.")); }
+      }
+      out.replaceChildren(...rows); e.target.disabled = false; }}, "Check now"), out),
+    card("Is a password leaked?",
+      el("p", {class: "muted small"}, "Only the first 5 characters of a scrambled version leave this page (Have I Been Pwned's Pwned Passwords). The password itself never does."),
+      pw, el("div", {class: "row", style: "margin-top:8px"}, el("button", {onclick: async () => {
+        if (!pw.value) return;
+        const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-1", new TextEncoder().encode(pw.value)))).map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+        pw.value = "";
+        try {
+          const text = await (await fetch("https://api.pwnedpasswords.com/range/" + hash.slice(0, 5), {headers: {"Add-Padding": "true"}})).text();
+          const hit = text.split("\n").map((l) => l.trim().split(":")).find(([s, n]) => s === hash.slice(5) && +n > 0);
+          pwOut.replaceChildren(el("div", {class: hit ? "banner bad" : "banner ok"}, hit ? `Found ${(+hit[1]).toLocaleString()} times in breaches. Stop using it everywhere.` : "Not found in any known breach. Still, never reuse it."));
+        } catch { pwOut.replaceChildren(el("div", {class: "banner warn"}, "Couldn't check right now.")); } }}, "Check password")), pwOut)];
+}
+function setupView(first) {
+  const p = (S && S.profile) || {};
+  let places = [];
+  try { places = call("places"); } catch {}
+  const f = {};
+  const field = (key, label, type, value) => { f[key] = el("input", {type: type || "text", value: value ?? p[key] ?? "", autocomplete: "off", id: "f_" + key}); return [el("label", {for: "f_" + key}, label), f[key]]; };
+  f.place = el("select", {id: "f_place"}, ...places.map(([k, l]) => el("option", {value: k, selected: (p.place || "us_other") === k}, l)));
+  let prefs = {};
+  try { prefs = JSON.parse(py.FS.readFile("/vanish/data/vanish_prefs.json", {encoding: "utf8"})); } catch {}
+  f.copy = el("input", {type: "checkbox", checked: prefs.ask_copy !== false, id: "f_copy"});
+  const msg = el("div");
+  const out = [card(first ? null : "Settings",
+    first ? [el("h2", {}, "Welcome to Vanish"), el("p", {}, "Vanish asks data brokers to delete what they hold about you, and to send you a copy first, using the privacy law where you live. Brokers get your name, email and city, nothing else. Everything stays in this browser.")] : null,
+    field("name", "Full legal name"), field("email", "Your email (send the letters from it)", "email"), field("email2", "Another email brokers may have (optional)", "email"),
+    field("city", "City"), field("region", "State or province"), field("country", "Country", "text", p.country || "United States"),
+    el("label", {for: "f_place"}, "Which law applies"), f.place,
+    el("label", {class: "tick", style: "border:0"}, f.copy, el("span", {}, "Ask each broker for a copy of my data before it deletes")),
+    msg,
+    el("button", {style: "margin-top:12px;width:100%", onclick: async () => {
+      try {
+        await act("setup", JSON.stringify({name: f.name.value, email: f.email.value, email2: f.email2.value, city: f.city.value, region: f.region.value, country: f.country.value, place: f.place.value}));
+        py.FS.writeFile("/vanish/data/vanish_prefs.json", JSON.stringify({ask_copy: f.copy.checked})); await save();
+        toast("Saved"); if (first) { tab = "home"; render(); }
+      } catch (e) { msg.replaceChildren(el("div", {class: "banner bad"}, e.message)); } }}, first ? "Start" : "Save"))];
+  if (first) out.push(card(null, el("p", {class: "muted small"}, "Moving from another browser? "), restoreButton()));
+  else out.push(card("Your data",
+    el("p", {class: "muted small"}, "Everything is kept in this browser. Clearing site data or switching browsers loses it, so download a backup now and then."),
+    el("div", {class: "row"}, el("button", {class: "ghost", onclick: () => { try { download("vanish-backup-" + new Date().toISOString().slice(0, 10) + ".json", call("export_state")); } catch (e) { toast(e.message); } }}, "Download backup"), restoreButton()),
+    el("button", {class: "danger", style: "margin-top:16px", onclick: async () => { if (!confirm("Delete all Vanish data from this browser? This can't be undone.")) return; try { await act("wipe"); localStorage.removeItem("vanish_ticked"); toast("Deleted"); } catch (e) { toast(e.message); } }}, "Delete all Vanish data from this browser")));
+  return out;
+}
+function restoreButton() {
+  const file = el("input", {type: "file", accept: "application/json,.json", style: "display:none", onchange: async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try { const n = await act("import_state", await f.text()); toast(`Restored ${n} request(s)`); tab = "home"; render(); } catch (err) { toast(err.message); } }});
+  return el("span", {}, file, el("button", {class: "ghost", onclick: () => file.click()}, "Restore a backup"));
+}
+function helpView() {
+  const qa = [
+    ["How is this different from the Android app?", "The Android app sends letters from your email and reads replies by itself, on a schedule. A browser can't reach your mailbox, so here each letter opens ready to send in your mail app, and you paste replies in to have them read."],
+    ["Which email should I send from?", "The one you entered in Settings, so brokers' replies come back to you. If you use Gmail on the web, make sure you're signed in to that account."],
+    ["A broker replied. Now what?", "Open Letters, tap the broker, paste their reply with its subject line, and tap Read their reply. Vanish says what it means and writes the answer if one is needed; it appears under Send."],
+    ["What about the copy of my data?", "Letters ask for a copy first, then deletion. Brokers send it to your email. Brokers in states without a privacy law don't have to answer that part, though many do. Never send an ID to get it."],
+    ["Where is my data kept?", "In this browser's storage on this device, and nowhere else. Back it up from Settings; a backup can be restored here or in another browser."],
+    ["What leaves this page?", "Only the letters you send yourself, your email addresses when you check them for breaches, and the first 5 characters of a scrambled password when you check one. There's no Vanish server."],
+    ["Does a sent letter mean my data is gone?", "No. \"Deleted\" only shows once a broker says so. Many collect data again later, so Vanish asks again after a while."],
+  ];
+  return [card("Help", ...qa.map(([q, a]) => el("details", {}, el("summary", {}, q), el("p", {class: "muted"}, a)))),
+    card(null, el("p", {class: "muted small"}, "Built on fuck_data_brokers (MIT licence). Vanish is not legal advice. "), el("a", {href: "../"}, "About Vanish and the Android app"))];
+}
+
+boot();
+</script>
+</body>
+</html>
