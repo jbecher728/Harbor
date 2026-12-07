@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vanish</title>
+<title>Vanish: F*ck Data Brokers</title>
 <meta name="description" content="Vanish in your browser: deletion and copy-of-my-data letters to data brokers, written for you, kept on your device.">
 <meta name="theme-color" content="#0E1116">
 <link rel="icon" href="../../icons/vanish.svg" type="image/svg+xml">
@@ -15,7 +15,8 @@
   a{color:var(--mint)}
   header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
   header img{width:30px;height:30px;border-radius:8px}
-  header h1{margin:0;font-size:1.3rem;flex:1}
+  header h1{margin:0;font-size:1.3rem;flex:1;line-height:1.1}
+  header h1 small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
   header a{font-size:.85rem;color:var(--dim);text-decoration:none}
   main{max-width:720px;margin:0 auto;padding:8px 12px}
   .card{background:var(--card);border-radius:16px;padding:16px;margin:10px 0}
@@ -69,13 +70,14 @@
 <div id="loading" role="status" aria-live="polite">
   <img src="../../icons/vanish.svg" alt="">
   <div class="spin" aria-hidden="true"></div>
+  <div style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-size:.85rem">F*ck Data Brokers</div>
   <div id="loadmsg">Starting Vanish…</div>
   <div class="muted small">The first start downloads the engine (about 10 MB). After that it's quick.</div>
 </div>
 
 <header>
   <img src="../../icons/vanish.svg" alt="">
-  <h1>Vanish</h1>
+  <h1>Vanish <small>F*ck Data Brokers</small></h1>
   <a href="../">About Vanish</a>
 </header>
 <main id="view" aria-live="polite"></main>
@@ -388,7 +390,7 @@ function setupView(first) {
   f.copy = el("input", {type: "checkbox", checked: prefs.ask_copy !== false, id: "f_copy"});
   const msg = el("div");
   const out = [card(first ? null : "Settings",
-    first ? [el("h2", {}, "Welcome to Vanish"), el("p", {}, "Vanish asks data brokers to delete what they hold about you, and to send you a copy first, using the privacy law where you live. Brokers get your name, email and city, nothing else. Everything stays in this browser.")] : null,
+    first ? [el("h2", {}, "Welcome to Vanish"), el("p", {style: "color:var(--mint);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;margin:0 0 6px"}, "F*ck Data Brokers"), el("p", {}, "Vanish asks data brokers to delete what they hold about you, and to send you a copy first, using the privacy law where you live. Brokers get your name, email and city, nothing else. Everything stays in this browser.")] : null,
     field("name", "Full legal name"), field("email", "Your email (send the letters from it)", "email"), field("email2", "Another email brokers may have (optional)", "email"),
     field("city", "City"), field("region", "State or province"), field("country", "Country", "text", p.country || "United States"),
     el("label", {for: "f_place"}, "Which law applies"), f.place,
