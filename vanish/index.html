@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vanish · Harbor</title>
+<meta name="description" content="Vanish gets data brokers to delete what they hold on you. Use it in your browser or on Android.">
+<meta name="theme-color" content="#0f1d2b">
+<link rel="icon" href="../icons/vanish.svg" type="image/svg+xml">
+<style>
+  :root{--bg:#0f1d2b;--bg2:#13263a;--card:#fbf7ef;--ink:#1b1a17;--muted:#6b665c;--line:#e7dfcf;--accent:#f2b544;--sky:#9cc9e8}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  html{background:var(--bg2)}
+  body{min-height:100vh;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 600px,var(--bg2) 100%);
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  .back{display:inline-block;margin:16px 16px 0;color:var(--sky);text-decoration:none;font-size:.95rem}
+  .back:hover,.back:focus-visible{text-decoration:underline}
+  header{max-width:560px;margin:0 auto;padding:20px 16px 8px;color:#f4efe4;text-align:center}
+  header img{width:96px;height:96px;border-radius:22%;display:block;margin:0 auto 12px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  h1{margin:0;font-size:2.1rem;letter-spacing:.02em}
+  header p{margin:8px auto 0;max-width:30em;color:var(--sky)}
+  main{max-width:560px;margin:0 auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:12px}
+  .choice{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;color:inherit;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);
+    transition:transform .15s ease, box-shadow .15s ease;min-height:76px}
+  a.choice:hover,a.choice:focus-visible{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  a.choice:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .choice svg{flex:none;width:36px;height:36px}
+  .choice b{display:block;font-size:1.1rem}
+  .choice span{display:block;color:var(--muted);font-size:.88rem}
+  .choice.soon{opacity:.65;cursor:default}
+  .pill{margin-left:auto;flex:none;font-size:.7rem;font-weight:700;color:var(--muted);background:var(--line);padding:3px 9px;border-radius:999px}
+  .about{color:#dfe7ef;font-size:.92rem;margin-top:8px}
+  .about h2{color:#f4efe4;font-size:1.05rem;margin:18px 0 6px}
+  .about ul{margin:0;padding-left:1.2em}
+  .about li{margin:4px 0}
+  footer{text-align:center;color:var(--sky);font-size:.8rem;padding:0 16px 32px;opacity:.85}
+</style>
+</head>
+<body>
+<a class="back" href="../">← Harbor</a>
+<header>
+  <img src="../icons/vanish.svg" alt="Vanish icon">
+  <h1>Vanish</h1>
+  <p>Gets data brokers to delete what they hold on you, using the privacy law where you live. Everything stays on your device.</p>
+</header>
+
+<main>
+  <a class="choice" href="app/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#1b1a17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+    <div><b>Use it in your browser</b><span>Works on any phone or computer. You tap Send on each letter.</span></div>
+  </a>
+  <a class="choice" href="https://github.com/jbecher728/Vanish-Data/releases/latest/download/Vanish.apk">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#1b1a17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7m-3-3 3 3 3-3M10 18.5h4"/></svg>
+    <div><b>Download for Android</b><span>Always the newest version. Sends and reads your mail by itself.</span></div>
+  </a>
+  <div class="choice soon" aria-disabled="true">
+    <svg viewBox="0 0 24 24" fill="#1b1a17" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.9zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.6-1.3z"/></svg>
+    <div><b>iPhone</b><span>An App Store version is on the way.</span></div>
+    <span class="pill">Coming soon</span>
+  </div>
+
+  <section class="about">
+    <h2>Browser or Android?</h2>
+    <ul>
+      <li><b>Android</b> does it all by itself: it sends letters from your email, reads brokers' replies, saves any copies of your data they send, and chases late ones every week.</li>
+      <li><b>The browser version</b> writes the same letters, then opens each one ready to send in Gmail or your mail app. You paste brokers' replies in and it tells you what they mean. Your progress is kept in that browser; back it up from Settings.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>Made by Jay · No accounts, no servers, no tracking.</footer>
+</body>
+</html>
