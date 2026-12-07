@@ -10,6 +10,6 @@ One page that links to every web app I've built. Each app gets a square with its
 
 ## Add or change an app
 
-Edit the `APPS` list near the bottom of `index.html`. Put the icon in `icons/`. Leave `url` empty to show a "Coming soon" square.
+Edit the `APPS` list near the bottom of `index.html`. Put the icon in `icons/`. Leave `url` empty to show a "Coming soon" square; those always sort to the end of the page automatically.
 
 The Tip Jar page is `tip.html`; edit its `APPS` list the same way to add or change payment methods.

@@ -82,7 +82,8 @@ const APPS = [
 ];
 
 const list = document.getElementById("apps");
-for (const a of APPS) {
+// "Coming soon" squares (no url) always go last; everything else keeps its order.
+for (const a of [...APPS.filter(x => x.url), ...APPS.filter(x => !x.url)]) {
   const li = document.createElement("li");
   const card = document.createElement(a.url ? "a" : "div");
   card.className = "app" + (a.url ? "" : " soon");
