@@ -68,10 +68,13 @@
 <footer>Your data stays in each app, on your own device.</footer>
 
 <script>
-/* To add, edit or reorder apps, change this list. Leave url empty to show "Coming soon". */
+/* To add, edit or reorder apps, change this list. Leave url empty to show "Coming soon". Optional tag adds a label,
+   e.g. "Android app". Vanish links to releases/latest/download/Vanish.apk, which always serves the newest APK. */
 const APPS = [
   { name: "Tip Jar",       icon: "icons/tipjar.svg",        url: "tip.html",
     desc: "Like the apps? Chip in to help keep them free." },
+  { name: "Vanish",        icon: "icons/vanish.svg",        url: "https://github.com/jbecher728/Vanish-Data/releases/latest/download/Vanish.apk",
+    desc: "Gets data brokers to delete what they hold on you.", tag: "Android app" },
   { name: "Shell",         icon: "icons/shell.png",         url: "https://jbecher728.github.io/Successful-life/",
     desc: "Private personal growth across the six areas of life." },
   { name: "BodiZen",       icon: "icons/bodizen.png",       url: "https://jbecher728.github.io/BodiZen/",
@@ -101,7 +104,7 @@ for (const a of APPS) {
   const h = document.createElement("h2"); h.textContent = a.name;
   const p = document.createElement("p"); p.textContent = a.desc;
   card.append(img, h, p);
-  if (!a.url) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "Coming soon"; card.append(t); }
+  if (!a.url || a.tag) { const t = document.createElement("span"); t.className = "tag"; t.textContent = a.url ? a.tag : "Coming soon"; card.append(t); }
   li.append(card);
   list.append(li);
 }
