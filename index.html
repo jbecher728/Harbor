@@ -67,45 +67,22 @@
 
 <footer>Your data stays in each app, on your own device.</footer>
 
+<script src="apps.js"></script>
 <script>
-/* To add, edit or reorder apps, change this list. Leave url empty to show "Coming soon". Optional tag adds a label,
-   e.g. "Android app". Vanish opens its own page (vanish/): the web app, the newest Android APK and iPhone (coming soon). */
-const APPS = [
-  { name: "Tip Jar",       icon: "icons/tipjar.svg",        url: "tip.html",
-    desc: "Like the apps? Chip in to help keep them free." },
-  { name: "Vanish",        icon: "icons/vanish.svg",        url: "vanish/",
-    desc: "Gets data brokers to delete what they hold on you." },
-  { name: "Shell",         icon: "icons/shell.png",         url: "https://jbecher728.github.io/Successful-life/",
-    desc: "Private personal growth across the six areas of life." },
-  { name: "BodiZen",       icon: "icons/bodizen.png",       url: "https://jbecher728.github.io/BodiZen/",
-    desc: "Strength, stretching and pain relief in one calm app." },
-  { name: "Spark",         icon: "icons/spark.svg",         url: "https://jbecher728.github.io/Spark/",
-    desc: "Random ideas, one tap at a time." },
-  { name: "ReadTheRoom",   icon: "icons/readtheroom.svg",   url: "https://jbecher728.github.io/ReadTheRoom/",
-    desc: "An honest read of any chat, plus what to say next." },
-  { name: "Mindbound",     icon: "icons/mindbound.svg",     url: "https://jbecher728.github.io/MindBound/",
-    desc: "One or two great ideas from great books, every day." },
-  { name: "Flipside",      icon: "icons/flipside.svg",      url: "",
-    desc: "Free real estate deal analysis, no paywalls." },
-  { name: "Little Steps",  icon: "icons/little-steps.png",  url: "https://jbecher728.github.io/Little-Steps/",
-    desc: "A baby planner for both parents, bump to toddler." },
-  { name: "Lucky Numbers", icon: "icons/lucky-numbers.png", url: "https://jbecher728.github.io/Lucky-Numbers/",
-    desc: "Weekly picks for Powerball, Mega Millions and NY Lotto." },
-];
-
+/* The app list lives in apps.js. "Coming soon" squares always go last; everything else keeps its order. */
 const list = document.getElementById("apps");
-// "Coming soon" squares (no url) always go last; everything else keeps its order.
-for (const a of [...APPS.filter(x => x.url), ...APPS.filter(x => !x.url)]) {
+const items = APPS.map(a => ({ ...a, href: appLink(a) }));
+for (const a of [...items.filter(x => x.href), ...items.filter(x => !x.href)]) {
   const li = document.createElement("li");
-  const card = document.createElement(a.url ? "a" : "div");
-  card.className = "app" + (a.url ? "" : " soon");
-  if (a.url) { card.href = a.url; card.rel = "noopener"; }
+  const card = document.createElement(a.href ? "a" : "div");
+  card.className = "app" + (a.href ? "" : " soon");
+  if (a.href) { card.href = a.href; card.rel = "noopener"; }
   const img = document.createElement("img");
   img.src = a.icon; img.alt = ""; img.loading = "lazy"; img.width = 96; img.height = 96;
   const h = document.createElement("h2"); h.textContent = a.name;
   const p = document.createElement("p"); p.textContent = a.desc;
   card.append(img, h, p);
-  if (!a.url || a.tag) { const t = document.createElement("span"); t.className = "tag"; t.textContent = a.url ? a.tag : "Coming soon"; card.append(t); }
+  if (!a.href) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "Coming soon"; card.append(t); }
   li.append(card);
   list.append(li);
 }

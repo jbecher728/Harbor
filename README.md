@@ -10,6 +10,10 @@ One page that links to every web app I've built. Each app gets a square with its
 
 ## Add or change an app
 
-Edit the `APPS` list near the bottom of `index.html`. Put the icon in `icons/`. Leave `url` empty to show a "Coming soon" square; those always sort to the end of the page automatically.
+All apps live in `apps.js`. Put the icon in `icons/` and add an entry:
 
-The Tip Jar page is `tip.html`; edit its `APPS` list the same way to add or change payment methods.
+- **Web app only:** give it a `web` link. Its square opens the web app directly.
+- **Has a download:** also give it an `android` link (use a `releases/latest/download/...` link so it always gets the newest build). Its square opens `app.html?id=<id>`, which offers the web app and the download.
+- **Neither yet:** leave both out and it shows as a "Coming soon" square, always at the end of the page.
+
+Vanish has its own page in `vanish/`, and the Tip Jar is `tip.html` (edit its list to add payment methods).
