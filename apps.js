@@ -62,7 +62,7 @@ const APPS = [
   { id: "lastdrop", name: "Last Drop", icon: "icons/last-drop.svg",
     desc: "Blood trail tracking and property maps for deer hunters.",
     about: "A free blood trail and hunting-property app for deer hunters: a Blood Cam that makes blood specks stand out, GPS tracking, stands, trails and a season log. No account, and everything stays on your phone.",
-    android: "https://github.com/jbecher728/Last-Drop/releases/download/v1.0.4/LastDrop-1.0.4.apk" },
+    android: "https://github.com/jbecher728/Last-Drop/releases/latest/download/LastDrop.apk" },
 
   { id: "nightvision", name: "Night Vision", icon: "icons/nightvision.svg",
     desc: "Open source thermal night vision goggles and binoculars.",
