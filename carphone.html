@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Car Phones · Harbor</title>
+<meta name="description" content="Three open source car phone projects.">
+<meta name="theme-color" content="#0f1d2b">
+<link rel="icon" href="icons/harbor.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/harbor-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{
+    --bg:#0f1d2b; --bg2:#13263a; --card:#fbf7ef; --ink:#1b1a17; --muted:#6b665c;
+    --line:#e7dfcf; --accent:#f2b544; --sky:#9cc9e8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  html{background:var(--bg2)}
+  body{
+    min-height:100vh; color:var(--ink);
+    font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 600px,var(--bg2) 100%);
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  header{max-width:720px;margin:0 auto;padding:36px 16px 20px;color:#f4efe4;text-align:center}
+  .logo{width:64px;height:64px;display:block;margin:0 auto 10px}
+  h1{margin:0;font-size:2rem;letter-spacing:.02em}
+  header p{margin:6px auto 0;max-width:30em;color:var(--sky);font-size:.95rem}
+  main{max-width:720px;margin:0 auto;padding:4px 12px 28px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+  .app{
+    aspect-ratio:1/1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; gap:clamp(4px,1.6vw,10px); padding:clamp(10px,3vw,20px);
+    background:var(--card); border:1px solid var(--line); border-radius:22px;
+    color:inherit; text-decoration:none; overflow:hidden; position:relative;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  a.app:hover,a.app:focus-visible{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  a.app:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  a.app:active{transform:scale(.98)}
+  .app img{width:clamp(52px,18vw,96px);height:clamp(52px,18vw,96px);border-radius:22%;object-fit:cover}
+  .app h2{margin:0;font-size:clamp(1rem,4.2vw,1.3rem);line-height:1.15}
+  .app p{margin:0;color:var(--muted);font-size:clamp(.74rem,3.1vw,.92rem);line-height:1.3}
+  .app.soon{opacity:.7;cursor:default}
+  .app .tag{position:absolute;top:8px;right:8px;font-size:.66rem;font-weight:600;color:var(--muted);background:var(--line);padding:2px 8px;border-radius:999px}
+  @media (max-width:370px){
+    main{padding:4px 8px 24px} .grid{gap:8px}
+    .app{padding:8px;gap:4px;border-radius:18px}
+    .app img{width:44px;height:44px}
+    .app h2{font-size:.95rem} .app p{font-size:.7rem;line-height:1.25}
+  }
+  .back{display:inline-block;margin-bottom:14px;color:var(--sky);text-decoration:none;font-size:.9rem}
+  .back:hover{text-decoration:underline}
+  footer{text-align:center;color:var(--sky);font-size:.8rem;padding:0 16px 32px;opacity:.85}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="car.html">&larr; Car Projects</a>
+  <img class="logo" src="icons/carphonealt.svg" alt="">
+  <h1>Car Phones</h1>
+  <p>Vintage car phone looks with modern guts. Tap a square to see the project on GitHub.</p>
+</header>
+
+<main>
+  <ul class="grid" id="apps"></ul>
+</main>
+
+<footer>Code, parts and build notes are on GitHub.</footer>
+
+<script>
+/* To add, edit or reorder projects, change this list. Leave url empty to show "Coming soon". */
+const APPS = [
+  { name: "CarPhone-alt",  icon: "icons/carphonealt.svg", url: "https://github.com/jbecher728/carPhonealt",
+    desc: "80s Engineering CarPhone firmware with its own cell line." },
+  { name: "BTcarphone",    icon: "icons/btcarphone.svg",  url: "https://github.com/jbecher728/BTcarphone",
+    desc: "An ESP32 build that gives vintage car phones new skin and brains." },
+  { name: "CSR8675 Stack", icon: "icons/csr8675.svg",     url: "https://github.com/jbecher728/CSR8675-Bluetooth-Stack-Toolkit-for-VS-Code",
+    desc: "A VS Code host stack for CSR8675 Bluetooth modules." },
+];
+
+const list = document.getElementById("apps");
+// "Coming soon" squares (no url) always go last; everything else keeps its order.
+for (const a of [...APPS.filter(x => x.url), ...APPS.filter(x => !x.url)]) {
+  const li = document.createElement("li");
+  const card = document.createElement(a.url ? "a" : "div");
+  card.className = "app" + (a.url ? "" : " soon");
+  if (a.url) { card.href = a.url; card.rel = "noopener"; }
+  const img = document.createElement("img");
+  img.src = a.icon; img.alt = ""; img.loading = "lazy"; img.width = 96; img.height = 96;
+  const h = document.createElement("h2"); h.textContent = a.name;
+  const p = document.createElement("p"); p.textContent = a.desc;
+  card.append(img, h, p);
+  if (!a.url) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "Coming soon"; card.append(t); }
+  li.append(card);
+  list.append(li);
+}
+</script>
+</body>
+</html>

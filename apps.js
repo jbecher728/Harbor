@@ -3,11 +3,13 @@
    How a square behaves:
    - web only (no android)        -> opens the web app directly, no extra page.
    - has a download (android)     -> opens app.html?id=<id>, which offers the web app and the download.
-   - page set                     -> opens that page instead (Tip Jar, Vanish's own page).
+   - page set                     -> opens that page instead (Tip Jar, Vanish's own page, Car Projects).
+   - link only                    -> opens the link directly (hardware projects on GitHub).
    - no web, no android, no page  -> "Coming soon" square, always shown at the end.
 
    Fields: id, name, icon, desc (short, for the square), about (one or two sentences for the app page),
-           web (web app URL), android (APK link that always points to the newest release), page. */
+           web (web app URL), android (APK link that always points to the newest release), page,
+           link (a plain link, e.g. a GitHub project, opened directly). */
 const APPS = [
   { id: "tip", name: "Tip Jar", icon: "icons/tipjar.svg", page: "tip.html",
     desc: "Like the apps? Chip in to help keep them free." },
@@ -57,6 +59,18 @@ const APPS = [
     desc: "Step-by-step recipes you can check off as you cook.",
     web: "https://jbecher728.github.io/Recipes/" },
 
+  { id: "lastdrop", name: "Last Drop", icon: "icons/last-drop.svg",
+    desc: "Blood trail tracking and property maps for deer hunters.",
+    about: "A free blood trail and hunting-property app for deer hunters: a Blood Cam that makes blood specks stand out, GPS tracking, stands, trails and a season log. No account, and everything stays on your phone.",
+    android: "https://github.com/jbecher728/Last-Drop/releases/download/v1.0.4/LastDrop-1.0.4.apk" },
+
+  { id: "nightvision", name: "Night Vision", icon: "icons/nightvision.svg",
+    desc: "Open source thermal night vision goggles and binoculars.",
+    link: "https://github.com/jbecher728/OSTNV-1" },
+
+  { id: "car", name: "Car Projects", icon: "icons/carprojects.svg", page: "car.html",
+    desc: "Car phones and an AI car computer, all open source." },
+
   { id: "flipside", name: "Flipside", icon: "icons/flipside.svg",
     desc: "Free real estate deal analysis, no paywalls." },
 ];
@@ -65,5 +79,5 @@ const APPS = [
 function appLink(a) {
   if (a.page) return a.page;
   if (a.android) return "app.html?id=" + encodeURIComponent(a.id);
-  return a.web || "";
+  return a.web || a.link || "";
 }
