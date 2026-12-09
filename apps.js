@@ -53,6 +53,10 @@ const APPS = [
     desc: "Weekly picks for Powerball, Mega Millions and NY Lotto.",
     web: "https://jbecher728.github.io/Lucky-Numbers/" },
 
+  { id: "recipes", name: "Recipes", icon: "icons/recipes.svg",
+    desc: "Step-by-step recipes you can check off as you cook.",
+    web: "https://jbecher728.github.io/Recipes/" },
+
   { id: "flipside", name: "Flipside", icon: "icons/flipside.svg",
     desc: "Free real estate deal analysis, no paywalls." },
 ];
